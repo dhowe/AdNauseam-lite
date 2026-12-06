@@ -1,3 +1,10 @@
+- Hide YouTube feed ad slot (#2863)
+- Merge uBO 1.77.4: picker and zapper overlays concealed in a shadow DOM (security), picker cursor flicker fixed, scriptlet updates
+- Strict-Block List pane: description mentions domains only
+- Vault: remove leftover debug notification text
+- Documentation: AdNauseam Lite pages in the AdNauseam wiki, linked from the README
+
+----------
 
 - Fix bugs on stutus change from menu 
 - Implement Trusted and Strict domain interface tabs
