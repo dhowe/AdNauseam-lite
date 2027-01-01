@@ -17,11 +17,12 @@ The release notes come from the top of `CHANGELOG.md`, down to the first `------
 Then trigger the build, either from the GitHub UI — _Actions_ → _AdNauseam MV3 release_ → _Run workflow_ → pick the branch → _Run workflow_ — or with the [`gh`](https://cli.github.com/) CLI:
 
 ```sh
-gh workflow run create_release.yml --repo dhowe/AdNauseam-lite --ref main
+gh workflow run create_release.yml --repo dhowe/AdNauseam-lite --ref main                      # pre-release
+gh workflow run create_release.yml --repo dhowe/AdNauseam-lite --ref main -f prerelease=false  # official release
 gh run watch --repo dhowe/AdNauseam-lite
 ```
 
-The workflow picks a time-based version (`YYYY.MMDD.HHMM`), builds the Chromium package, and publishes it as a **pre-release** with `AdnauseamLite_<version>.chromium.zip` attached.
+The workflow picks a time-based version (`YYYY.MMDD.HHMM`), builds the Chromium and Edge packages, and publishes them as a **pre-release**, unless _Publish as a pre-release_ is unchecked.
 
 ### Local build
 
@@ -43,4 +44,6 @@ tools/make-mv3.sh chromium 2026.920.2003  # + publishable zip, as the workflow d
 
 The unpacked extension lands in `dist/build/ADNLite.chromium/` — load it with _Load unpacked_ in `chrome://extensions` (_Developer mode_ enabled). With a version argument the packaged zip is written to `dist/build/`.
 
-Other platforms (`firefox`, `edge`, `safari`) are accepted by the script but are not currently released from this repository.
+`tools/make-mv3.sh edge <version>` builds the package for the Edge Add-ons store. The listing text is in [store/listing.en.md](store/listing.en.md).
+
+Other platforms (`firefox`, `safari`) are accepted by the script but are not currently released from this repository.

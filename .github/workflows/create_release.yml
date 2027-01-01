@@ -1,6 +1,12 @@
 name: AdNauseam MV3 release
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: Publish as a pre-release
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -51,6 +57,16 @@ jobs:
           echo "CHROMIUM_PACKAGE=AdnauseamLite_${{ env.TAGNAME }}.chromium.zip" >> $GITHUB_ENV
           cd - > /dev/null
 
+      # Edge
+      - name: Build Edge AdNauseam MV3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd $ADN_REPO_DIR
+          tools/make-mv3.sh edge ${{ env.TAGNAME }}
+          echo "EDGE_PACKAGE=AdnauseamLite_${{ env.TAGNAME }}.edge.zip" >> $GITHUB_ENV
+          cd - > /dev/null
+
       - name: Assemble release text
         run: |
           sed -e 's/%tag%/${{ env.TAGNAME }}/g' .github/workflows/RELEASE_BODY.md > release_body0.txt
@@ -64,7 +80,8 @@ jobs:
         run: |
           gh release create ${{ env.TAGNAME }} \
           --title "${{ env.TAGNAME }}" \
-          --prerelease \
+          --prerelease=${{ inputs.prerelease }} \
           --notes-file release_body.txt
           gh release upload ${{ env.TAGNAME }} \
-          ${{ env.ADN_REPO_DIR }}/dist/build/${{ env.CHROMIUM_PACKAGE }}
+          ${{ env.ADN_REPO_DIR }}/dist/build/${{ env.CHROMIUM_PACKAGE }} \
+          ${{ env.ADN_REPO_DIR }}/dist/build/${{ env.EDGE_PACKAGE }}

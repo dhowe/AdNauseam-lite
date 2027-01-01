@@ -1,3 +1,11 @@
+- Fix clicks on Amazon products opening a hidden Ad instead (#15, Chromium 135 or later)
+- Edge package: per-site strict-blocking rules now apply
+- Merge uBO 1.78.2: picker and zapper launch more reliably, new "Stevo's AI Blocklist", scriptlet updates
+- Minimum Chromium version is now 128
+- AdNauseam's own short description, and the missing Wiki link on the About pane
+
+----------
+
 - Hide YouTube feed ad slot (#2863)
 - Merge uBO 1.77.4: picker and zapper overlays concealed in a shadow DOM (security), picker cursor flicker fixed, scriptlet updates
 - Strict-Block List pane: description mentions domains only
